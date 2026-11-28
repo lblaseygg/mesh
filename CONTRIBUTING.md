@@ -14,6 +14,8 @@ cargo nextest run --workspace
 
 Format in place with `cargo fmt --all`. Install cargo-nextest from <https://nexte.st/>. `cargo test --workspace` covers the same unit tests locally when nextest is unavailable. CI uses nextest.
 
+The same three commands run inside the Linux dev container (`.devcontainer/`). That image does not run the GPUI window. The macOS job remains the required gate. See `docs/adr/0005-docker.md`.
+
 ## Branches
 
 Name task branches `mesh/<task-id>`. The worktree manager uses that same pattern for agent checkouts. Pull requests target `main`.

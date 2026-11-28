@@ -1,9 +1,11 @@
 name: CI
 
 on:
+  # Every branch push, not only main. Task branches are named mesh/<task-id>,
+  # and `*` does not match a slash. A pull request also runs CI.
   push:
     branches:
-      - main
+      - "**"
   pull_request:
 
 permissions:
@@ -17,6 +19,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  # Required gate. Do not drop --locked, -D warnings, or macos-latest.
   ci:
     name: fmt, clippy, nextest
     runs-on: macos-latest
@@ -44,3 +47,46 @@ jobs:
 
       - name: Test
         run: cargo nextest run --workspace --locked
+
+  # Additional Linux job. Builds the dev container (layer cache on) and runs
+  # the same three checks inside it. This does not replace the macOS job.
+  linux:
+    name: dev container (fmt, clippy, nextest)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build dev container
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: .devcontainer/Dockerfile
+          push: false
+          load: true
+          provenance: false
+          sbom: false
+          tags: mesh-dev:ci
+          cache-from: type=gha,scope=mesh-devcontainer
+          cache-to: type=gha,mode=max,scope=mesh-devcontainer
+
+      - name: Check formatting, clippy, and nextest
+        run: |
+          docker run --rm \
+            -v "${GITHUB_WORKSPACE}:/workspace" \
+            -w /workspace \
+            -e CARGO_TERM_COLOR=always \
+            -e CARGO_HOME=/tmp/cargo-home \
+            -e CARGO_TARGET_DIR=/tmp/target \
+            mesh-dev:ci \
+            bash -ceu '
+              cargo fmt --all -- --check
+              cargo clippy --workspace --all-targets --locked -- -D warnings
+              cargo nextest run --workspace --locked
+            '

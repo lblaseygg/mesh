@@ -21,7 +21,7 @@ Pre-alpha. The workspace layout, licenses, and continuous integration are in pla
 
 `docs/adr/` holds architecture decision records. `fixtures/` and `tapes/` are reserved for captured provider sessions.
 
-[ADR 0001](docs/adr/0001-rust-workspace-layout.md) records why the engine is in-process, why the runtime is plain Tokio, and why history is a SQLite event store.
+[ADR 0001](docs/adr/0001-rust-workspace-layout.md) records why the engine is in-process, why the runtime is plain Tokio, and why history is a SQLite event store. [ADR 0005](docs/adr/0005-docker.md) records the Linux dev container, the Docker CI job, and the planned per-task Compose `ServiceManager` (not implemented).
 
 ## Build and test
 
@@ -34,7 +34,13 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo nextest run --workspace
 ```
 
-`cargo test --workspace` runs the same unit tests when cargo-nextest is not installed. CI on macOS runs fmt, clippy, and nextest. Install nextest from <https://nexte.st/>.
+`cargo test --workspace` runs the same unit tests when cargo-nextest is not installed. CI runs fmt, clippy, and nextest on macOS, which is the required gate, and again inside the Linux dev container. Install nextest from <https://nexte.st/>.
+
+## Linux dev container
+
+`.devcontainer/` is an Ubuntu image for headless builds. It reads the Rust channel from `rust-toolchain.toml` and installs cargo-nextest, SQLite, and the Wayland, X11, and Vulkan packages GPUI needs at compile time. The desktop UI does not run in this container: there is no display server, and those packages are link libraries, not a session. `cargo build --workspace --locked` is the supported check.
+
+The image is not a Docker host. Agent-managed Compose services for a target repository are specified in ADR 0005 and are not implemented. CI on `ubuntu-latest` builds this image with a layer cache and runs fmt, clippy, and nextest inside it.
 
 The desktop placeholder prints its version:
 

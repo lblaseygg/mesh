@@ -1,0 +1,33 @@
+// Linux dev container for headless Mesh builds.
+//
+// The GPUI desktop window does not run in this container. There is no
+// display server. Wayland, X11, and Vulkan packages in the image are
+// compile-time dependencies so `cargo build` / clippy / nextest can link
+// GPUI's linux features. `cargo run -p mesh-desktop` is not a supported
+// way to open the UI here.
+//
+// Docker Compose for a target repository is a different thing. This image
+// is not a Docker host and does not run those services. See
+// docs/adr/0005-docker.md.
+{
+  "name": "Mesh (Linux, headless)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "remoteEnv": {
+    "CARGO_TERM_COLOR": "always"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["rust-lang.rust-analyzer"]
+    }
+  },
+  "mounts": [
+    "source=mesh-dev-cargo-registry,target=/usr/local/cargo/registry,type=volume",
+    "source=mesh-dev-cargo-git,target=/usr/local/cargo/git,type=volume"
+  ],
+  "postCreateCommand": "cargo fetch --locked"
+}
