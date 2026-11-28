@@ -4,7 +4,7 @@ Mesh is a local-first macOS application that orchestrates coding agents (Codex, 
 
 ## Status
 
-Pre-alpha. The workspace layout, licenses, and continuous integration are in place. The crates compile and document their responsibilities. They do not yet orchestrate agents, and GPUI is not a dependency yet.
+Pre-alpha. The workspace layout, licenses, and continuous integration are in place. The crates compile and document their responsibilities. They do not yet orchestrate agents. The desktop binary is a GPUI transcript spike: a virtualized history and one simulated token stream. See [ADR 0002](docs/adr/0002-gpui-transcript-spike.md).
 
 ## Workspace layout
 
@@ -17,7 +17,7 @@ Pre-alpha. The workspace layout, licenses, and continuous integration are in pla
 | `crates/mesh-store` | `mesh-store` | SQLite event store |
 | `crates/mesh-workspace` | `mesh-workspace` | Git worktree manager. Task branches are named `mesh/<task-id>` |
 | `crates/mesh-engine` | `mesh-engine` | In-process orchestration on Tokio |
-| `apps/desktop` | `mesh-desktop` | Desktop binary. Prints a version line until the GPUI shell lands |
+| `apps/desktop` | `mesh-desktop` | Desktop binary. GPUI transcript spike (virtualized history and a simulated stream) |
 
 `docs/adr/` holds architecture decision records. `fixtures/` and `tapes/` are reserved for captured provider sessions.
 
@@ -36,7 +36,7 @@ cargo nextest run --workspace
 
 `cargo test --workspace` runs the same unit tests when cargo-nextest is not installed. CI on macOS runs fmt, clippy, and nextest. Install nextest from <https://nexte.st/>.
 
-The desktop placeholder prints its version:
+The desktop spike opens a native window (macOS, with Xcode selected). Scroll the history. The last row is a live stream. While it is pinned to the bottom, new tokens keep it there. Scroll up and the view stays put. Frame times are on the window and on stderr (`mesh-desktop frame ...`).
 
 ```bash
 cargo run -p mesh-desktop

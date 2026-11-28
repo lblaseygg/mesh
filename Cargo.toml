@@ -30,6 +30,12 @@ mesh-workspace = { path = "crates/mesh-workspace" }
 # Plain Tokio is the orchestration runtime. See docs/adr/0001-rust-workspace-layout.md.
 # Members opt in with `tokio.workspace = true` when they start awaiting work.
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+# GPUI spike pins. See docs/adr/0002-gpui-transcript-spike.md.
+# `gpui` 0.2.2 on crates.io stopped in October 2025. This is the gpui-pre
+# snapshot of zed-industries/zed@f126950f9d3b62666f97437ae5d4ccac2272c4db.
+# Exact `=` so a newer snapshot cannot move the API under a lockfile rebuild.
+gpui = { package = "gpui-pre", version = "=0.3.14" }
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.14" }
 
 [workspace.lints.cargo]
 # The shared dependency table is the workspace contract. Members reference
