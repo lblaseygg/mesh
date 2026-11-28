@@ -1,0 +1,12 @@
+[package]
+name = "mesh-policy"
+description = "Approvals, budgets, hop limits, and TTL for Mesh agent work."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

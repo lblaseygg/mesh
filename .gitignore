@@ -1,0 +1,17 @@
+# Cargo build output
+/target
+**/target
+
+# rustfmt backup files
+**/*.rs.bk
+
+# MSVC debug info from Windows rustc builds
+*.pdb
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp

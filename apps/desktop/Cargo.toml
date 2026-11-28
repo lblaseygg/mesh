@@ -1,0 +1,12 @@
+[package]
+name = "mesh-desktop"
+description = "Mesh desktop application. The GPUI shell is not linked yet."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
