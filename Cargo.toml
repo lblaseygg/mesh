@@ -30,6 +30,7 @@ mesh-workspace = { path = "crates/mesh-workspace" }
 # Plain Tokio is the orchestration runtime. See docs/adr/0001-rust-workspace-layout.md.
 # Members opt in with `tokio.workspace = true` when they start awaiting work.
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+serde_json = "1"
 
 [workspace.lints.cargo]
 # The shared dependency table is the workspace contract. Members reference

@@ -19,7 +19,18 @@ Pre-alpha. The workspace layout, licenses, and continuous integration are in pla
 | `crates/mesh-engine` | `mesh-engine` | In-process orchestration on Tokio |
 | `apps/desktop` | `mesh-desktop` | Desktop binary. Prints a version line until the GPUI shell lands |
 
-`docs/adr/` holds architecture decision records. `fixtures/` and `tapes/` are reserved for captured provider sessions.
+`docs/adr/` holds architecture decision records. `fixtures/` and `tapes/` are reserved for captured provider sessions. The Codex tape under `tapes/codex/` is synthetic until a live capture replaces it. [ADR 0003](docs/adr/0003-codex-app-server-adapter.md) covers the app-server adapter.
+
+## Codex app-server
+
+`mesh-provider` can spawn the Codex CLI already installed on the machine (`codex app-server` over stdio). It does not read or store provider credentials. CI replays `tapes/codex/stdio-session.jsonl` and does not run Codex.
+
+On a Mac, print the CLI version and note it in the ADR 0003 version matrix:
+
+```bash
+codex --version
+cargo run -p mesh-provider --example codex_live
+```
 
 [ADR 0001](docs/adr/0001-rust-workspace-layout.md) records why the engine is in-process, why the runtime is plain Tokio, and why history is a SQLite event store.
 

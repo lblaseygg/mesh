@@ -8,5 +8,14 @@ authors.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[dependencies]
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util", "process", "time"] }
+
+[features]
+# Compiles the ignored live test that spawns the local `codex` binary.
+# CI leaves this off. See examples/codex_live.rs and docs/adr/0003.
+codex-live = []
+
 [lints]
 workspace = true

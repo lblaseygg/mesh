@@ -1,0 +1,28 @@
+# SYNTHETIC tape. Not a recording of `codex app-server`.
+# Built by hand from the public app-server schema on 2026-11-28:
+# https://developers.openai.com/codex/app-server
+# and the generated Rust types in openai/codex (app-server protocol v2).
+# Replace this file with a hand-redacted capture. Record `codex --version`
+# in docs/adr/0003-codex-app-server-adapter.md when you do.
+# Paths below are placeholders. This file has no credentials.
+{"direction":"client","message":{"method":"initialize","id":1,"params":{"clientInfo":{"name":"mesh","title":"Mesh","version":"0.1.0"}}}}
+{"direction":"server","message":{"id":1,"result":{"userAgent":"codex/synthetic","codexHome":"/Users/example/.codex","platformFamily":"unix","platformOs":"macos"}}}
+{"direction":"client","message":{"method":"initialized"}}
+{"direction":"client","message":{"method":"thread/start","id":2,"params":{"cwd":"/Users/example/project","approvalPolicy":"on-request","sandbox":"workspace-write"}}}
+{"direction":"server","message":{"id":2,"result":{"thread":{"id":"thr_synthetic","sessionId":"thr_synthetic","preview":"","ephemeral":false,"modelProvider":"openai","createdAt":1730910000}}}}
+{"direction":"server","message":{"method":"thread/started","params":{"thread":{"id":"thr_synthetic","sessionId":"thr_synthetic","preview":"","ephemeral":false,"modelProvider":"openai","createdAt":1730910000}}}}
+{"direction":"client","message":{"method":"turn/start","id":3,"params":{"threadId":"thr_synthetic","input":[{"type":"text","text":"Say hello, then run pwd."}]}}}
+{"direction":"server","message":{"id":3,"result":{"turn":{"id":"turn_synthetic","status":"inProgress","items":[],"error":null}}}}
+{"direction":"server","message":{"method":"turn/started","params":{"threadId":"thr_synthetic","turn":{"id":"turn_synthetic","status":"inProgress","items":[],"error":null}}}}
+{"direction":"server","message":{"method":"item/started","params":{"threadId":"thr_synthetic","turnId":"turn_synthetic","startedAtMs":1730910001000,"item":{"type":"agentMessage","id":"item_hello","text":"","startedAtMs":1730910001000}}}}
+{"direction":"server","message":{"method":"item/agentMessage/delta","params":{"threadId":"thr_synthetic","turnId":"turn_synthetic","itemId":"item_hello","delta":"Hello from the synthetic tape."}}}
+{"direction":"server","message":{"method":"item/completed","params":{"threadId":"thr_synthetic","turnId":"turn_synthetic","completedAtMs":1730910001500,"item":{"type":"agentMessage","id":"item_hello","text":"Hello from the synthetic tape.","startedAtMs":1730910001000,"completedAtMs":1730910001500}}}}
+{"direction":"server","message":{"method":"item/started","params":{"threadId":"thr_synthetic","turnId":"turn_synthetic","startedAtMs":1730910002000,"item":{"type":"commandExecution","id":"item_pwd","command":"pwd","cwd":"/Users/example/project","source":"agent","status":"inProgress","commandActions":[{"type":"unknown","command":"pwd"}],"startedAtMs":1730910002000}}}}
+{"direction":"server","message":{"method":"item/commandExecution/requestApproval","id":100,"params":{"kind":"command","threadId":"thr_synthetic","turnId":"turn_synthetic","itemId":"item_pwd","startedAtMs":1730910002000,"reason":"Command needs approval before it runs.","command":"pwd","cwd":"/Users/example/project","commandActions":[{"type":"unknown","command":"pwd"}]}}}
+{"direction":"client","message":{"id":100,"result":{"decision":"accept"}}}
+{"direction":"server","message":{"method":"serverRequest/resolved","params":{"threadId":"thr_synthetic","requestId":100}}}
+{"direction":"server","message":{"method":"item/completed","params":{"threadId":"thr_synthetic","turnId":"turn_synthetic","completedAtMs":1730910003000,"item":{"type":"commandExecution","id":"item_pwd","command":"pwd","cwd":"/Users/example/project","source":"agent","status":"completed","commandActions":[{"type":"unknown","command":"pwd"}],"aggregatedOutput":"/Users/example/project\n","exitCode":0,"durationMs":5,"startedAtMs":1730910002000,"completedAtMs":1730910003000}}}}
+{"direction":"server","message":{"method":"turn/diff/updated","params":{"threadId":"thr_synthetic","turnId":"turn_synthetic","diff":""}}}
+{"direction":"client","message":{"method":"turn/interrupt","id":4,"params":{"threadId":"thr_synthetic","turnId":"turn_synthetic"}}}
+{"direction":"server","message":{"id":4,"result":{}}}
+{"direction":"server","message":{"method":"turn/completed","params":{"threadId":"thr_synthetic","turn":{"id":"turn_synthetic","status":"interrupted","items":[],"error":null}}}}
