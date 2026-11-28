@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mesh-core",
+    "crates/mesh-protocol",
+    "crates/mesh-policy",
+    "crates/mesh-provider",
+    "crates/mesh-store",
+    "crates/mesh-workspace",
+    "crates/mesh-engine",
+    "apps/desktop",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+version = "0.1.0"
+authors = ["Luis Feliciano <luisfeli0518@gmail.com>"]
+repository = "https://github.com/lblaseygg/mesh"
+publish = false
+
+[workspace.dependencies]
+mesh-core = { path = "crates/mesh-core" }
+mesh-engine = { path = "crates/mesh-engine" }
+mesh-policy = { path = "crates/mesh-policy" }
+mesh-protocol = { path = "crates/mesh-protocol" }
+mesh-provider = { path = "crates/mesh-provider" }
+mesh-store = { path = "crates/mesh-store" }
+mesh-workspace = { path = "crates/mesh-workspace" }
+# Plain Tokio is the orchestration runtime. See docs/adr/0001-rust-workspace-layout.md.
+# Members opt in with `tokio.workspace = true` when they start awaiting work.
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+
+[workspace.lints.cargo]
+# The shared dependency table is the workspace contract. Members reference
+# entries with `workspace = true` as each crate grows past its scaffold.
+unused_workspace_dependencies = "allow"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "deny", priority = -1 }
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
