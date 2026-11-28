@@ -1,9 +1,10 @@
 name: CI
 
 on:
+  # Every push, not only main. A pull request also runs CI; the concurrency
+  # group below cancels the duplicate. Branch pushes need a run of their own
+  # when a PR cannot be opened yet.
   push:
-    branches:
-      - main
   pull_request:
 
 permissions:
