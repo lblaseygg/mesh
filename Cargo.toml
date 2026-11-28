@@ -30,6 +30,10 @@ mesh-workspace = { path = "crates/mesh-workspace" }
 # Plain Tokio is the orchestration runtime. See docs/adr/0001-rust-workspace-layout.md.
 # Members opt in with `tokio.workspace = true` when they start awaiting work.
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+# Bundled SQLite so the desktop app and CI share one build. See docs/adr/0004-sqlite-event-store.md.
+rusqlite = { version = "0.43", features = ["bundled"] }
+serde_json = "1"
+thiserror = "2"
 
 [workspace.lints.cargo]
 # The shared dependency table is the workspace contract. Members reference
